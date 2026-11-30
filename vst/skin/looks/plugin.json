@@ -1,0 +1,10 @@
+{
+  "name": "GAWD Sample",
+  "accent": {
+    "print": "d6ac62",
+    "rack": "ff5a6e",
+    "block": "f0616f",
+    "vintage": "d7263d"
+  },
+  "wave": "skin/wave/strip.png"
+}

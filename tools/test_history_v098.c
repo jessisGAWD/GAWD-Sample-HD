@@ -1,0 +1,11 @@
+#include "../src/wax.c"
+#include <assert.h>
+static void act(pw_t*s,const char*k){set_param(s,k,"1");}
+static void undo(pw_t*s){s->history_press_ms[0]=0;act(s,"history_undo");}
+static void redo(pw_t*s){s->history_press_ms[1]=0;act(s,"history_redo");}
+static void wait_song(pw_t*s){int16_t a[256];for(int i=0;i<600&&!s->cur;i++){render(s,a,128);usleep(10000);}assert(s->cur);s->quiet_until=0;}
+int main(int argc,char**argv){assert(argc==2&&NP==1676);pw_t*s=create(NULL);assert(s);char st[8192];snprintf(st,sizeof st,"file=%s;cues=0,22050,44100,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,66000,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,88000",argv[1]);set_param(s,"state",st);wait_song(s);assert(!s->undo_n);
+act(s,"chop_select_17");set_param(s,"chop_pitch","3");set_param(s,"chop_pitch","5");assert(s->undo_n==1);undo(s);assert(fx_value(fx_get(s,16),0)==0);redo(s);assert(fx_value(fx_get(s,16),0)==5);act(s,"chop_duplicate");assert(s->cue[17]==66000);undo(s);assert(s->cue[17]<0&&s->last_pad==16);redo(s);assert(s->cue[17]==66000);act(s,"erase_chop");assert(s->cue[17]<0);undo(s);assert(s->cue[17]==66000);act(s,"rev_button");assert(!s->redo_n);assert(s->flip[17]&FLIP_REV);undo(s);assert(!(s->flip[17]&FLIP_REV));
+act(s,"start_plus");assert(s->cue[17]>66000);undo(s);assert(s->cue[17]==66000);act(s,"clear_chops");for(int i=0;i<NPADS;i++)assert(s->cue[i]<0);undo(s);assert(s->cue[17]==66000&&s->cue[31]==88000);redo(s);assert(s->cue[31]<0);undo(s);
+history_clear(s);history_state_t h;history_capture(s,&h);pthread_mutex_lock(&s->xfer_mx);for(int i=0;i<NPADS;i++)s->pend_cue[i]=i*100;s->pend_cues=1;pthread_mutex_unlock(&s->xfer_mx);take_handover(s);assert(s->cue[31]==3100&&s->undo_n==1);undo(s);assert(s->cue[31]==88000);redo(s);assert(s->cue[31]==3100);
+history_clear(s);act(s,"chop_select_01");for(int i=0;i<40;i++)act(s,"start_plus");assert(s->undo_n==32);for(int i=0;i<32;i++)undo(s);assert(!s->undo_n&&s->redo_n==32);for(int i=0;i<32;i++)redo(s);assert(!s->redo_n&&s->undo_n==32);get_param(s,"state",st,sizeof st);destroy(s);s=create(NULL);set_param(s,"state",st);wait_song(s);assert(!s->undo_n&&!s->redo_n);destroy(s);puts("PASS: coalesced pitch, cross-bank copy/erase/reverse/nudge/clear, redo branch, asynchronous cue handover, 32-step limit, reload reset");}

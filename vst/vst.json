@@ -1,0 +1,38 @@
+{
+  "name": "GAWD Sample",
+  "vendor": "FIGUEROA",
+  "uid": "GdS1",
+  "version": 1100,
+  "so": "gawdsample.so",
+  "params": "params.json",
+  "layout": "layout.conf",
+  "presets": "presets.json",
+  "defines": {
+    "HAS_LFO_BPM": 1,
+    "HAS_TRANSPORT": 1,
+    "GAWD_IDLE_STOP_FALLBACK": 1,
+    "GAWD_HD_BUDGET": 8,
+    "HAS_DISPLAY_REV": 1,
+    "SAMPLE_ACCURATE": 1,
+    "PARAM_TEXT_MAX": 64,
+    "MODULE_SUBDIR": "\".\"",
+    "GAWD_HD_VALUES": 1024,
+    "GAWD_MARKER_COLS": 384
+  },
+  "build": {
+    "root": "..",
+    "sources": [
+      "src/wax.c"
+    ],
+    "cflags": [
+      "-ffast-math"
+    ],
+    "libs": [
+      "-lm",
+      "-lpthread"
+    ]
+  },
+  "nrpn": false,
+  "art": "html",
+  "skin_post": "gawd_hd_skin.py"
+}

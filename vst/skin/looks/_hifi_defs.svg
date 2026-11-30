@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="hf-cream" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#f1ece0"/><stop offset="0.07" stop-color="#e6e0d1"/><stop offset="0.55" stop-color="#d6cfbf"/><stop offset="1" stop-color="#b9b2a2"/>
+</linearGradient>
+<linearGradient id="hf-amber" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#ffe2a6"/><stop offset="0.07" stop-color="#f7d18b"/><stop offset="0.55" stop-color="#efc271"/><stop offset="1" stop-color="#d29f4c"/>
+</linearGradient>
+<linearGradient id="hf-dark" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#4a4b52"/><stop offset="0.08" stop-color="#36373d"/><stop offset="0.6" stop-color="#2a2b30"/><stop offset="1" stop-color="#1c1d21"/>
+</linearGradient>
+<linearGradient id="hf-panel" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#26272d"/><stop offset="1" stop-color="#1b1c21"/>
+</linearGradient>
+<radialGradient id="hf-glass" cx="0.5" cy="0.45" r="0.75">
+ <stop offset="0" stop-color="#13261a"/><stop offset="0.7" stop-color="#0b160f"/><stop offset="1" stop-color="#060b08"/>
+</radialGradient>
+<linearGradient id="hf-well" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#08090b"/><stop offset="1" stop-color="#16171b"/>
+</linearGradient>
+<pattern id="hf-scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" fill-opacity="0.22"/></pattern>
+<filter id="hf-key" x="-8%" y="-12%" width="116%" height="140%" color-interpolation-filters="sRGB">
+ <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b"/>
+ <feSpecularLighting in="b" surfaceScale="2.6" specularConstant="0.45" specularExponent="26" lighting-color="#ffffff" result="s">
+  <feDistantLight azimuth="245" elevation="52"/></feSpecularLighting>
+ <feComposite in="s" in2="SourceAlpha" operator="in" result="si"/>
+ <feComposite in="SourceGraphic" in2="si" operator="arithmetic" k1="0" k2="1" k3="0.55" k4="0" result="lit"/>
+ <feDropShadow in="lit" dx="0" dy="3" stdDeviation="2.2" flood-color="#000" flood-opacity="0.72"/>
+</filter>
+<filter id="hf-keylow" x="-6%" y="-10%" width="112%" height="130%" color-interpolation-filters="sRGB">
+ <feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="b"/>
+ <feSpecularLighting in="b" surfaceScale="2" specularConstant="0.35" specularExponent="24" lighting-color="#ffffff" result="s">
+  <feDistantLight azimuth="245" elevation="55"/></feSpecularLighting>
+ <feComposite in="s" in2="SourceAlpha" operator="in" result="si"/>
+ <feComposite in="SourceGraphic" in2="si" operator="arithmetic" k1="0" k2="1" k3="0.4" k4="0" result="lit"/>
+ <feDropShadow in="lit" dx="0" dy="2" stdDeviation="1.4" flood-color="#000" flood-opacity="0.65"/>
+</filter>
+<filter id="hf-inset" x="-2%" y="-4%" width="104%" height="108%" color-interpolation-filters="sRGB">
+ <feFlood flood-color="#000" flood-opacity="0.85" result="f"/>
+ <feComposite in="f" in2="SourceAlpha" operator="out" result="o"/>
+ <feOffset in="o" dy="2.5" result="oo"/><feGaussianBlur in="oo" stdDeviation="2.4" result="ob"/>
+ <feComposite in="ob" in2="SourceAlpha" operator="in" result="inner"/>
+ <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="inner"/></feMerge>
+</filter>
+<filter id="hf-raised" x="-2%" y="-3%" width="104%" height="108%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.004 0.8" numOctaves="2" seed="9" result="n"/>
+ <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.035 0" result="brush"/>
+ <feComposite in="brush" in2="SourceGraphic" operator="in" result="br"/>
+ <feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="br"/></feMerge>
+ <feDropShadow in="m" dx="0" dy="3" stdDeviation="3.5" flood-color="#000" flood-opacity="0.6"/>
+</filter>
+<filter id="hf-glow" x="-30%" y="-60%" width="160%" height="220%">
+ <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="g"/>
+ <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+</defs></svg>
